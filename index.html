@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Marketing 課程 Prompt｜Edmund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf8f3;
+      --surface: #ffffff;
+      --surface-muted: #f3efe6;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e5e0d5;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --placeholder-bg: #ffedd5;
+      --placeholder-text: #9a3412;
+      --success: #15803d;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg: #141413;
+      --surface: #1e1e1c;
+      --surface-muted: #282724;
+      --text: #f5f5f4;
+      --text-muted: #a8a29e;
+      --border: #33312e;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: #172554;
+      --accent-border: #1e3a8a;
+      --placeholder-bg: #431407;
+      --placeholder-text: #fdba74;
+      --success: #22c55e;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .navbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 20px 96px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 900;
+      line-height: 1.28;
+      margin: 0 0 18px;
+      color: var(--text);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 0 0 32px;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 44px 0;
+    }
+
+    .intro-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 40px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .intro-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .intro-box p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+
+    .demo-section {
+      margin-bottom: 24px;
+    }
+
+    .demo-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .demo-desc {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .prompt-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prompt-header {
+      background-color: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prompt-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .copy-btn.copied {
+      background-color: var(--success);
+    }
+
+    .prompt-body {
+      padding: 20px 22px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .placeholder-tag {
+      background-color: var(--placeholder-bg);
+      color: var(--placeholder-text);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      appearance: none;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 28px 16px 84px;
+      }
+
+      .prompt-body {
+        padding: 16px;
+        font-size: 14.5px;
+      }
+
+      .theme-toggle {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand">Digital Marketing 課程 Prompt</a>
+      <nav class="nav-pills" aria-label="章節導覽">
+        <a href="#intro" class="nav-pill">課程簡介</a>
+        <a href="#demo-1" class="nav-pill">Demo 1：基礎版</a>
+        <a href="#demo-2" class="nav-pill">Demo 2：進階 GTM 版</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <span class="eyebrow">Digital Marketing · 課堂實作</span>
+    <h1>Digital Marketing<br />課程 Prompt</h1>
+
+    <div class="meta-row">
+      <div class="meta-item">講師：<strong>Edmund</strong></div>
+      <div class="meta-item">科目：<strong>Digital Marketing</strong></div>
+    </div>
+
+    <hr class="divider" />
+
+    <section id="intro" class="intro-box" aria-labelledby="intro-heading">
+      <div id="intro-heading" class="intro-label">課堂引言</div>
+      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，同學只需點擊對應示範右上角的「複製」按鈕即可使用。</p>
+    </section>
+
+    <section id="demo-1" class="demo-section" aria-labelledby="demo-1-heading">
+      <div class="demo-header">
+        <span class="demo-badge">Demo 1</span>
+        <h2 id="demo-1-heading" class="section-title">SEO-Friendly 香港蛋糕小店網站（React 基礎版）</h2>
+      </div>
+      <p class="demo-desc">作為入門示範，Demo 1 會帶大家用 React 建立一個具備基本 SEO 結構的三頁式蛋糕小店網站（首頁、產品、自我介紹），並整合 WhatsApp 落單、Google Sheets 電郵訂閱表單及 Vercel 部署設定，讓同學先掌握前端框架與搜尋引擎優化的核心配置。</p>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt 1：香港蛋糕小店 SEO 網站（React 基礎版）</span>
+          <button type="button" class="copy-btn" data-target="promptText1">複製</button>
+        </div>
+        <div id="promptText1" class="prompt-body">要求：
+- 建立一個React繁體中文的特色蛋糕小店網站
+- 3 頁：首頁、產品、自我介紹，可以獨立更新
+- 用CSS 同 JS
+- WhatsApp 落單：852-6542xxxx，用 wa.me 連結
+- 有一個「想第一時間知新產品？」Email 訂閱表，資料寫入 Google Sheets _demo &gt; contact（用 Apps Script）
+- 每頁要有基本 SEO：title、description、canonical、OG、JSON-LD，另加 sitemap.xml 同 robots.txt
+- 要可以放上 Vercel，用自己網址
+- 價錢、產品、文案、設計由你決定，要啱香港小店感覺</div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <section id="demo-2" class="demo-section" aria-labelledby="demo-2-heading">
+      <div class="demo-header">
+        <span class="demo-badge">Demo 2</span>
+        <h2 id="demo-2-heading" class="section-title">SEO-Friendly 香港蛋糕小店商業網站（檔案分離及 GTM 追蹤版）</h2>
+      </div>
+      <p class="demo-desc">相較於 Demo 1 的 React 架構，Demo 2 改用傳統多頁 HTML（禁用 React）並將 CSS、JS 與圖片分開資料夾管理，同時預留 Google Tag Manager（GTM）設定及推送 whatsapp_click、email_submit 兩個 GA4 dataLayer 事件，並以 HTML 註解標示待填設定，適合對比不同架構並進階實作數據追蹤。</p>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt 2：香港蛋糕小店 SEO 網站（進階檔案分離及 GTM 追蹤版）</span>
+          <button type="button" class="copy-btn" data-target="promptText2">複製</button>
+        </div>
+        <div id="promptText2" class="prompt-body">要求：
+- 建立一個繁體中文的特色蛋糕小店網站
+- 傳統多頁 HTML，唔好用 React，3 頁：首頁、產品、自我介紹，可以獨立更新
+- CSS 同 JS 分開 folder：css/style.css、js/main.js，圖片放 images/
+- WhatsApp 落單：852-6542xxxx，用 wa.me 連結
+- 有一個「想第一時間知新產品？」Email 訂閱表，資料寫入 Google Sheets _demo &gt; contact（用 Apps Script）
+- 將按駁GTM，先預留GTM，但幫我推兩個 dataLayer 事件去 GA4：whatsapp_click、email_submit
+- 每頁要有基本 SEO：title、description、canonical、OG、JSON-LD，另加 sitemap.xml 同 robots.txt
+- 要可以放上 Vercel，用自己網址
+- 價錢、產品、文案、設計由你決定，要啱香港小店感覺
+
+以下資料在html以 comment 標示，留返俾我填：<span class="placeholder-tag">網址</span>、<span class="placeholder-tag">GTM data</span>、<span class="placeholder-tag">Sheets Web App URL</span>。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Edmund ｜ Digital Marketing 課程 Prompt
+  </footer>
+
+  <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">切換深色模式</button>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('themeToggle');
+      var root = document.documentElement;
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          themeBtn.textContent = '切換淺色模式';
+          themeBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          root.classList.remove('dark');
+          themeBtn.textContent = '切換深色模式';
+          themeBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      var savedDark = false;
+      try {
+        savedDark = localStorage.getItem('dm_course_theme') === 'dark';
+      } catch (e) {}
+      applyTheme(savedDark);
+
+      themeBtn.addEventListener('click', function () {
+        var nextDark = !root.classList.contains('dark');
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem('dm_course_theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      function showCopiedState(btn) {
+        btn.textContent = '已複製 ✓';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = '複製';
+          btn.classList.remove('copied');
+        }, 2000);
+      }
+
+      function fallbackCopy(text, btn) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          if (document.execCommand('copy')) {
+            showCopiedState(btn);
+          }
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      var copyButtons = document.querySelectorAll('.copy-btn');
+      for (var i = 0; i < copyButtons.length; i++) {
+        copyButtons[i].addEventListener('click', function () {
+          var btn = this;
+          var targetId = btn.getAttribute('data-target');
+          var targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+          var text = (targetEl.innerText || targetEl.textContent || '').trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showCopiedState(btn);
+            }).catch(function () {
+              fallbackCopy(text, btn);
+            });
+          } else {
+            fallbackCopy(text, btn);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
