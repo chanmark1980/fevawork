@@ -224,8 +224,26 @@
     }
 
     .demo-desc {
-      margin: 0 0 18px;
+      margin: 0 0 22px;
       font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .part-block {
+      margin-top: 26px;
+    }
+
+    .part-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .part-desc {
+      margin: 0 0 14px;
+      font-size: 14.5px;
       color: var(--text-muted);
     }
 
@@ -284,11 +302,63 @@
 
     .prompt-body {
       padding: 20px 22px;
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.85;
       color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .followup-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .followup-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .followup-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .followup-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .followup-code {
+      display: inline-block;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .copy-btn-sm {
+      padding: 5px 12px;
+      font-size: 12.5px;
     }
 
     .placeholder-tag {
@@ -340,7 +410,7 @@
 
       .prompt-body {
         padding: 16px;
-        font-size: 14.5px;
+        font-size: 14px;
       }
 
       .theme-toggle {
@@ -356,8 +426,8 @@
       <a href="#top" class="brand">Digital Marketing 課程 Prompt</a>
       <nav class="nav-pills" aria-label="章節導覽">
         <a href="#intro" class="nav-pill">課程簡介</a>
-        <a href="#demo-1" class="nav-pill">Demo 1：基礎版</a>
-        <a href="#demo-2" class="nav-pill">Demo 2：進階 GTM 版</a>
+        <a href="#demo-1" class="nav-pill">Demo 1：蛋糕小店 SEO</a>
+        <a href="#demo-2" class="nav-pill">Demo 2：SEO / GEO 強化</a>
       </nav>
     </div>
   </header>
@@ -375,30 +445,69 @@
 
     <section id="intro" class="intro-box" aria-labelledby="intro-heading">
       <div id="intro-heading" class="intro-label">課堂引言</div>
-      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，同學只需點擊對應示範右上角的「複製」按鈕即可使用。</p>
+      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，涵蓋 SEO 網站建置架構比較（Demo 1：React 基礎版 vs. 傳統多頁 HTML 檔案版）以及完整 SEO / GEO 搜尋引擎與 AI 搜尋優化配置（Demo 2）。同學只需點擊對應 Prompt 右上角的「複製」按鈕即可貼到 AI 工具使用。</p>
     </section>
 
     <section id="demo-1" class="demo-section" aria-labelledby="demo-1-heading">
       <div class="demo-header">
         <span class="demo-badge">Demo 1</span>
-        <h2 id="demo-1-heading" class="section-title">SEO-Friendly 香港蛋糕小店網站（React 基礎版）</h2>
+        <h2 id="demo-1-heading" class="section-title">SEO 蛋糕小店網站實戰：React 基礎版 vs. HTML 檔案版</h2>
       </div>
-      <p class="demo-desc">作為入門示範，Demo 1 會帶大家用 React 建立一個具備基本 SEO 結構的三頁式蛋糕小店網站（首頁、產品、自我介紹），並整合 WhatsApp 落單、Google Sheets 電郵訂閱表單及 Vercel 部署設定，讓同學先掌握前端框架與搜尋引擎優化的核心配置。</p>
+      <p class="demo-desc">Demo 1 透過香港特色蛋糕小店網站作為案例，分兩步比較 AI Coding 建站架構：Part 1 先以 React 建立三頁式 SEO 網站；Part 2 進一步拆分為傳統多頁 HTML、獨立 css/、js/ 及 images/ 資料夾結構，強化搜尋引擎收錄。</p>
 
-      <div class="prompt-card">
-        <div class="prompt-header">
-          <span class="prompt-title">Prompt 1：香港蛋糕小店 SEO 網站（React 基礎版）</span>
-          <button type="button" class="copy-btn" data-target="promptText1">複製</button>
-        </div>
-        <div id="promptText1" class="prompt-body">要求：
+      <div class="part-block">
+        <h3 class="part-title">Part 1｜香港蛋糕小店 SEO 網站（React 基礎版）</h3>
+        <p class="part-desc">以 React 建立具備三頁獨立更新結構（首頁、產品、自我介紹）、WhatsApp 落單連結、基礎 SEO（Meta、OG、JSON-LD、sitemap.xml、robots.txt）以及 GTM whatsapp_click 事件推送嘅 Vercel 部署就緒網站。</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-title">Prompt 1.1：香港蛋糕小店 SEO 網站（React 基礎版）</span>
+            <button type="button" class="copy-btn" data-target="promptText1_1">複製</button>
+          </div>
+          <div id="promptText1_1" class="prompt-body">要求：
 - 建立一個React繁體中文的特色蛋糕小店網站
 - 3 頁：首頁、產品、自我介紹，可以獨立更新
 - 用CSS 同 JS
 - WhatsApp 落單：852-6542xxxx，用 wa.me 連結
-- 有一個「想第一時間知新產品？」Email 訂閱表，資料寫入 Google Sheets _demo &gt; contact（用 Apps Script）
+- 每頁要有基本 SEO：title、description、canonical、OG、JSON-LD，另加 sitemap.xml 同 robots.txt
+- 將接駁GTM，先預留GTM，幫我做定一個 dataLayer 事件去 GA4：whatsapp_click
+- 要可以放上 Vercel，用自己網址
+- 價錢、產品、文案、設計由你決定，要啱香港小店感覺</div>
+        </div>
+
+        <div class="followup-box" aria-label="Part 1 補充輸入提示">
+          <ul class="followup-list">
+            <li class="followup-item">
+              <span class="followup-text">如果未能預覽，請再輸入：<code id="followupText1" class="followup-code">用Canvas讓我preview</code></span>
+              <button type="button" class="copy-btn copy-btn-sm" data-target="followupText1">複製</button>
+            </li>
+            <li class="followup-item">
+              <span class="followup-text">如果下載的檔案不是 html 格式，請再輸入：<code id="followupText2" class="followup-code">react檔案要打包成.html</code></span>
+              <button type="button" class="copy-btn copy-btn-sm" data-target="followupText2">複製</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="part-block">
+        <h3 class="part-title">Part 2｜SEO-Friendly 香港蛋糕小店商業網站（HTML檔案版）</h3>
+        <p class="part-desc">改用傳統多頁 HTML（唔用 React），將 CSS、JS 同圖片分開資料夾管理（css/style.css、js/main.js、images/），配合完整 SEO 與 GTM 預留架構，並做好 whatsapp_click dataLayer 事件到 GA4。</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-title">Prompt 1.2：SEO-Friendly 香港蛋糕小店商業網站（HTML檔案版）</span>
+            <button type="button" class="copy-btn" data-target="promptText1_2">複製</button>
+          </div>
+          <div id="promptText1_2" class="prompt-body">要求：
+- 建立一個繁體中文的特色蛋糕小店網站
+- 傳統多頁 HTML，唔好用 React，3 頁：首頁、產品、自我介紹，可以獨立更新
+- CSS 同 JS 分開 folder：css/style.css、js/main.js，圖片放 images/
+- WhatsApp 落單：852-6542xxxx，用 wa.me 連結
+- 將接駁GTM，先預留GTM，幫我做定一個 dataLayer 事件去 GA4：whatsapp_click
 - 每頁要有基本 SEO：title、description、canonical、OG、JSON-LD，另加 sitemap.xml 同 robots.txt
 - 要可以放上 Vercel，用自己網址
 - 價錢、產品、文案、設計由你決定，要啱香港小店感覺</div>
+        </div>
       </div>
     </section>
 
@@ -407,27 +516,55 @@
     <section id="demo-2" class="demo-section" aria-labelledby="demo-2-heading">
       <div class="demo-header">
         <span class="demo-badge">Demo 2</span>
-        <h2 id="demo-2-heading" class="section-title">SEO-Friendly 香港蛋糕小店商業網站（檔案分離及 GTM 追蹤版）</h2>
+        <h2 id="demo-2-heading" class="section-title">強化網站 SEO / GEO（生成式引擎優化）完整配置</h2>
       </div>
-      <p class="demo-desc">相較於 Demo 1 的 React 架構，Demo 2 改用傳統多頁 HTML（禁用 React）並將 CSS、JS 與圖片分開資料夾管理，同時預留 Google Tag Manager（GTM）設定及推送 whatsapp_click、email_submit 兩個 GA4 dataLayer 事件，並以 HTML 註解標示待填設定，適合對比不同架構並進階實作數據追蹤。</p>
+      <p class="demo-desc">為確保網站同時兼顧傳統搜尋引擎（SEO）及 AI 搜尋／對話引擎（GEO，例如 ChatGPT、Perplexity、Claude、Gemini），本示範一次過生成五大關鍵檔案：AI 索引檔案（llms.txt 與 llms-full.txt）、結構化 JSON-LD（公司資料、產品價目、標準 FAQ）、自動同步更新嘅 sitemap.xml，以及明確歡迎各大搜尋與 AI 爬蟲嘅 robots.txt。請同學留意：使用此 Prompt 前，務必喺第一行先輸入你自己嘅網站實際網址（例如 Vercel 部署網址）！</p>
 
       <div class="prompt-card">
         <div class="prompt-header">
-          <span class="prompt-title">Prompt 2：香港蛋糕小店 SEO 網站（進階檔案分離及 GTM 追蹤版）</span>
+          <span class="prompt-title">Prompt 2：生成 llms.txt、llms-full.txt、JSON-LD、sitemap.xml 與 robots.txt</span>
           <button type="button" class="copy-btn" data-target="promptText2">複製</button>
         </div>
-        <div id="promptText2" class="prompt-body">要求：
-- 建立一個繁體中文的特色蛋糕小店網站
-- 傳統多頁 HTML，唔好用 React，3 頁：首頁、產品、自我介紹，可以獨立更新
-- CSS 同 JS 分開 folder：css/style.css、js/main.js，圖片放 images/
-- WhatsApp 落單：852-6542xxxx，用 wa.me 連結
-- 有一個「想第一時間知新產品？」Email 訂閱表，資料寫入 Google Sheets _demo &gt; contact（用 Apps Script）
-- 將按駁GTM，先預留GTM，但幫我推兩個 dataLayer 事件去 GA4：whatsapp_click、email_submit
-- 每頁要有基本 SEO：title、description、canonical、OG、JSON-LD，另加 sitemap.xml 同 robots.txt
-- 要可以放上 Vercel，用自己網址
-- 價錢、產品、文案、設計由你決定，要啱香港小店感覺
+        <div id="promptText2" class="prompt-body">Website URL: https://<span class="placeholder-tag">[請填入你自己的網站網址]</span>
 
-以下資料在html以 comment 標示，留返俾我填：<span class="placeholder-tag">網址</span>、<span class="placeholder-tag">GTM data</span>、<span class="placeholder-tag">Sheets Web App URL</span>。</div>
+# TASK 1: Create llms.txt (lightweight index)
+Purpose: a concise guide for AI systems. Include:
+1. Shop identity: name, what the business is, location, language(s), contact.
+2. USPs: key selling points, as short bullet points.
+3. Key page links &amp; summaries: for each of the 3 pages, give the absolute URL plus a 1–2 sentence summary.
+Format: Markdown, H1 = site name, a blockquote summary, then H2 sections with "- [Page title](URL): summary" links.
+
+# TASK 2: Create llms-full.txt (full-content bundle)
+Purpose: bundle the full text of the key pages into ONE plain-text file, ideal for content-rich knowledge bases.
+- Keep the same H1 and summary as llms.txt.
+- For each page: a heading, its source URL, then the full cleaned body text (remove nav, scripts, styling, duplicated footers).
+- Preserve the original wording, figures, prices and dates exactly. Plain text/Markdown only, UTF-8.
+- Add a short note at the top explaining the difference: llms.txt = index + summaries; llms-full.txt = full text.
+
+# TASK 3: Write JSON-LD
+Embed in a &lt;script type="application/ld+json"&gt; block (in &lt;head&gt;, on the relevant pages). Use schema.org and a single @graph with these three core data sets:
+1. Verified company profile (公司資料): Organization/LocalBusiness — name, legalName, url, logo, address, telephone, email, sameAs, openingHours, etc.
+2. Products &amp; pricing (產品與價目): Product/Service + Offer — name, description, price, priceCurrency (e.g., HKD), availability, url.
+3. Machine-readable FAQ Q&amp;A (標準答案): FAQPage with Question/acceptedAnswer. Answers must match the visible page text exactly.
+Rules: valid JSON, no trailing commas, content consistent with the visible page. Keep bilingual text (Traditional Chinese + English) via "inLanguage" or language-tagged values where the page does so.
+
+# TASK 4: sitemap.xml (update on EVERY change)
+- Generate sitemap.xml listing all 3 pages, plus llms.txt and llms-full.txt, with &lt;loc&gt; (absolute URLs), &lt;lastmod&gt; (ISO 8601, today's date for changed files), and optionally &lt;changefreq&gt;/&lt;priority&gt;.
+- Rule: every time any page, llms.txt, llms-full.txt or the JSON-LD is updated, you MUST also regenerate sitemap.xml and update the &lt;lastmod&gt; of the affected URLs.
+
+# TASK 5: robots.txt
+- Place at the site root. Welcome search engine and AI crawlers explicitly:
+User-agent: *
+Allow: /
+Plus explicit "Allow: /" groups for: Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot.
+- Add the sitemap path: Sitemap: https://<span class="placeholder-tag">[domain]</span>/sitemap.xml
+- Do not block /llms.txt or /llms-full.txt.
+
+# UPDATE WORKFLOW (apply every time)
+Whenever content changes: (1) update the HTML pages, (2) sync llms.txt and llms-full.txt, (3) sync JSON-LD, (4) regenerate sitemap.xml with new lastmod, (5) confirm robots.txt still references the sitemap.
+
+# OUTPUT
+Return each file in its own code block labelled with its filename: llms.txt, llms-full.txt, JSON-LD snippet, sitemap.xml, robots.txt. End with: (a) a list of any missing/assumed data, (b) a short validation checklist (JSON-LD validity, URLs resolve, sitemap lastmod updated).</div>
       </div>
     </section>
   </main>
