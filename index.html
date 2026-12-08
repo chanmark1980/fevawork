@@ -361,9 +361,89 @@
       font-size: 12.5px;
     }
 
+    .url-builder {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .url-builder-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .url-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .url-input {
+      flex: 1 1 280px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .url-input:focus {
+      border-color: var(--accent);
+    }
+
+    .url-clear-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface-muted);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .url-clear-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .url-status {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .url-status.active {
+      color: var(--success);
+      font-weight: 600;
+    }
+
     .placeholder-tag {
       background-color: var(--placeholder-bg);
       color: var(--placeholder-text);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .filled-tag {
+      background-color: var(--accent-soft);
+      color: var(--accent);
       padding: 2px 7px;
       border-radius: 5px;
       font-weight: 600;
@@ -427,7 +507,8 @@
       <nav class="nav-pills" aria-label="章節導覽">
         <a href="#intro" class="nav-pill">課程簡介</a>
         <a href="#demo-1" class="nav-pill">Demo 1：蛋糕小店 SEO</a>
-        <a href="#demo-2" class="nav-pill">Demo 2：SEO / GEO 強化</a>
+        <a href="#demo-2" class="nav-pill">Demo 2：Harness Agent 監察</a>
+        <a href="#demo-3" class="nav-pill">Demo 3：SEO / GEO 強化</a>
       </nav>
     </div>
   </header>
@@ -445,7 +526,7 @@
 
     <section id="intro" class="intro-box" aria-labelledby="intro-heading">
       <div id="intro-heading" class="intro-label">課堂引言</div>
-      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，涵蓋 SEO 網站建置架構比較（Demo 1：React 基礎版 vs. 傳統多頁 HTML 檔案版）以及完整 SEO / GEO 搜尋引擎與 AI 搜尋優化配置（Demo 2）。同學只需點擊對應 Prompt 右上角的「複製」按鈕即可貼到 AI 工具使用。</p>
+      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，涵蓋 SEO 網站建置架構比較（Demo 1）、Harness Agent 品質審查監察指令（Demo 2），以及一鍵代入網址生成完整 SEO / GEO 優化配置（Demo 3）。同學只需點擊對應 Prompt 右上角的「複製」按鈕即可貼到 AI 工具使用。</p>
     </section>
 
     <section id="demo-1" class="demo-section" aria-labelledby="demo-1-heading">
@@ -516,16 +597,49 @@
     <section id="demo-2" class="demo-section" aria-labelledby="demo-2-heading">
       <div class="demo-header">
         <span class="demo-badge">Demo 2</span>
-        <h2 id="demo-2-heading" class="section-title">強化網站 SEO / GEO（生成式引擎優化）完整配置</h2>
+        <h2 id="demo-2-heading" class="section-title">Harness Agent 品質監察與輸出審查指令</h2>
       </div>
-      <p class="demo-desc">為確保網站同時兼顧傳統搜尋引擎（SEO）及 AI 搜尋／對話引擎（GEO，例如 ChatGPT、Perplexity、Claude、Gemini），本示範一次過生成五大關鍵檔案：AI 索引檔案（llms.txt 與 llms-full.txt）、結構化 JSON-LD（公司資料、產品價目、標準 FAQ）、自動同步更新嘅 sitemap.xml，以及明確歡迎各大搜尋與 AI 爬蟲嘅 robots.txt。請同學留意：使用此 Prompt 前，務必喺第一行先輸入你自己嘅網站實際網址（例如 Vercel 部署網址）！</p>
+      <p class="demo-desc">什麼是 <strong>Harness Agent</strong>？它是專門負責在背後做「品質把關與監察」的角色。當 AI 完成任何網頁或程式任務後，在 Prompt 最後加上這一句，等同指派一位獨立審查員，根據你原本提出的所有條件逐項驗收、找出遺漏或錯誤並要求先行修正，確保完全符合要求後才交到你眼前查看。</p>
 
       <div class="prompt-card">
         <div class="prompt-header">
-          <span class="prompt-title">Prompt 2：生成 llms.txt、llms-full.txt、JSON-LD、sitemap.xml 與 robots.txt</span>
+          <span class="prompt-title">Prompt 2：指派 Harness Agent 審查整個輸出（可加在任何 Prompt 結尾）</span>
           <button type="button" class="copy-btn" data-target="promptText2">複製</button>
         </div>
-        <div id="promptText2" class="prompt-body">Website URL: https://<span class="placeholder-tag">[請填入你自己的網站網址]</span>
+        <div id="promptText2" class="prompt-body">請指派一個 Harness Agent 幫我審視整個輸出結果，逐項核對是否完全符合我以上所有要求、功能及格式規範；如有任何遺漏、錯誤或未達標之處，請先自行修正並重新驗證，確保全部通過後才交給我查看。</div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <section id="demo-3" class="demo-section" aria-labelledby="demo-3-heading">
+      <div class="demo-header">
+        <span class="demo-badge">Demo 3</span>
+        <h2 id="demo-3-heading" class="section-title">強化網站 SEO / GEO（生成式引擎優化）完整配置</h2>
+      </div>
+      <p class="demo-desc">為確保網站同時兼顧傳統搜尋引擎（SEO）及 AI 搜尋／對話引擎（GEO，例如 ChatGPT、Perplexity、Claude、Gemini），本示範會一次過生成五大關鍵檔案：AI 索引檔案（llms.txt 與 llms-full.txt）、結構化 JSON-LD（公司資料、產品價目、標準 FAQ）、自動同步更新嘅 sitemap.xml，以及明確歡迎各大搜尋與 AI 爬蟲嘅 robots.txt。<strong>請先喺下方貼上你嘅網站網址（例如 Vercel 網址），系統會自動生成完整 Prompt 俾你直接複製使用！</strong></p>
+
+      <div class="url-builder">
+        <label for="demo3UrlInput" class="url-builder-label">步驟 1：貼上你的網站網址（自動套用到下方 Prompt）</label>
+        <div class="url-input-row">
+          <input
+            type="url"
+            id="demo3UrlInput"
+            class="url-input"
+            placeholder="例如：https://my-cake-shop.vercel.app"
+            autocomplete="url"
+          />
+          <button type="button" id="demo3ClearBtn" class="url-clear-btn">清除</button>
+        </div>
+        <p id="demo3UrlStatus" class="url-status">未輸入網址，下方暫顯示預設提示；貼上網址後會自動即時生成完整 Prompt。</p>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt 3：生成 llms.txt、llms-full.txt、JSON-LD、sitemap.xml 與 robots.txt</span>
+          <button type="button" class="copy-btn" data-target="promptText3">複製</button>
+        </div>
+        <div id="promptText3" class="prompt-body">Website URL: <span id="demo3FullUrl" class="placeholder-tag">https://[請在上方輸入你的網站網址]</span>
 
 # TASK 1: Create llms.txt (lightweight index)
 Purpose: a concise guide for AI systems. Include:
@@ -557,7 +671,7 @@ Rules: valid JSON, no trailing commas, content consistent with the visible page.
 User-agent: *
 Allow: /
 Plus explicit "Allow: /" groups for: Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot.
-- Add the sitemap path: Sitemap: https://<span class="placeholder-tag">[domain]</span>/sitemap.xml
+- Add the sitemap path: Sitemap: <span id="demo3SitemapUrl" class="placeholder-tag">https://[domain]/sitemap.xml</span>
 - Do not block /llms.txt or /llms-full.txt.
 
 # UPDATE WORKFLOW (apply every time)
@@ -604,6 +718,51 @@ Return each file in its own code block labelled with its filename: llms.txt, llm
         try {
           localStorage.setItem('dm_course_theme', nextDark ? 'dark' : 'light');
         } catch (e) {}
+      });
+
+      var urlInput = document.getElementById('demo3UrlInput');
+      var clearBtn = document.getElementById('demo3ClearBtn');
+      var urlStatus = document.getElementById('demo3UrlStatus');
+      var fullUrlSpan = document.getElementById('demo3FullUrl');
+      var sitemapSpan = document.getElementById('demo3SitemapUrl');
+
+      function updateDemo3Prompt() {
+        var raw = (urlInput.value || '').trim();
+        if (!raw) {
+          fullUrlSpan.textContent = 'https://[請在上方輸入你的網站網址]';
+          fullUrlSpan.className = 'placeholder-tag';
+          sitemapSpan.textContent = 'https://[domain]/sitemap.xml';
+          sitemapSpan.className = 'placeholder-tag';
+          urlStatus.textContent = '未輸入網址，下方暫顯示預設提示；貼上網址後會自動即時生成完整 Prompt。';
+          urlStatus.className = 'url-status';
+          return;
+        }
+
+        var normalized = raw;
+        if (!/^https?:\/\//i.test(normalized)) {
+          normalized = 'https://' + normalized;
+        }
+        normalized = normalized.replace(/\/+$/, '');
+
+        var originUrl = normalized;
+        try {
+          var parsed = new URL(normalized);
+          originUrl = parsed.origin;
+        } catch (e) {}
+
+        fullUrlSpan.textContent = normalized;
+        fullUrlSpan.className = 'filled-tag';
+        sitemapSpan.textContent = originUrl + '/sitemap.xml';
+        sitemapSpan.className = 'filled-tag';
+        urlStatus.textContent = '已自動套用網址到下方 Prompt：' + normalized + '（可直接按「複製」）';
+        urlStatus.className = 'url-status active';
+      }
+
+      urlInput.addEventListener('input', updateDemo3Prompt);
+      clearBtn.addEventListener('click', function () {
+        urlInput.value = '';
+        updateDemo3Prompt();
+        urlInput.focus();
       });
 
       function showCopiedState(btn) {
