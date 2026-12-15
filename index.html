@@ -441,6 +441,38 @@
       font-size: 14px;
     }
 
+    .lang-toggle-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     .filled-tag {
       background-color: var(--accent-soft);
       color: var(--accent);
@@ -509,7 +541,7 @@
         <a href="#demo-1" class="nav-pill">Demo 1：蛋糕小店 SEO</a>
         <a href="#demo-2" class="nav-pill">Demo 2：Harness Agent 監察</a>
         <a href="#demo-3" class="nav-pill">Demo 3：SEO / GEO 強化</a>
-        <a href="#demo-4" class="nav-pill">Demo 4：SEO / GEO 審核</a>
+        <a href="#demo-4" class="nav-pill">Demo 4：Google Ads PPC</a>
       </nav>
     </div>
   </header>
@@ -527,7 +559,7 @@
 
     <section id="intro" class="intro-box" aria-labelledby="intro-heading">
       <div id="intro-heading" class="intro-label">課堂引言</div>
-      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，完整覆蓋由建站到驗收優化的四個步驟：SEO 網站建置架構比較（Demo 1）、Harness Agent 品質審查監察指令（Demo 2）、一鍵代入網址生成 SEO / GEO 配置（Demo 3），以及為網站進行 SEO &amp; GEO 雙維度評分體檢（Demo 4）。同學只需點擊對應 Prompt 右上角的「複製」按鈕即可貼到 AI 工具使用。</p>
+      <p>歡迎來到 Digital Marketing 課堂。本頁收錄課堂演示及實作使用的 AI Prompt，完整覆蓋四個實戰步驟：SEO 網站建置架構比較（Demo 1）、Harness Agent 品質審查監察指令（Demo 2）、一鍵代入網址生成 SEO / GEO 配置（Demo 3），以及 Google Ads Search PPC 廣告文案生成（Demo 4）。同學只需點擊對應 Prompt 右上角的「複製」按鈕即可貼到 AI 工具使用。</p>
     </section>
 
     <section id="demo-1" class="demo-section" aria-labelledby="demo-1-heading">
@@ -688,57 +720,63 @@ Return each file in its own code block labelled with its filename: llms.txt, llm
     <section id="demo-4" class="demo-section" aria-labelledby="demo-4-heading">
       <div class="demo-header">
         <span class="demo-badge">Demo 4</span>
-        <h2 id="demo-4-heading" class="section-title">網站 SEO &amp; GEO 雙維度審核與評分（Website Audit）</h2>
+        <h2 id="demo-4-heading" class="section-title">Google Ads Search 搜尋廣告文案生成器（PPC Ad Writer）</h2>
       </div>
-      <p class="demo-desc">網站上線後，想快速診斷表現？只需複製並貼上此 Prompt 到 AI 對話，AI 會先向你索取要檢查的網站網址；當你輸入網址後，系統便會從 <strong>SEO（搜尋引擎優化）</strong> 與 <strong>GEO（生成式引擎優化）</strong> 兩大維度分別進行 100 分制評分，並逐一列出「OK」、「Not OK」項目及具體改善建議，助你即時驗證優化成果。</p>
+      <p class="demo-desc">網站準備好之後，想落 Google Ads 搜尋廣告吸客？只要先喺下方貼上你嘅網站網址並揀選廣告語言（預設為繁體中文，亦可切換英文），系統會自動生成完整 Prompt。AI 會先研讀你網站嘅實際內容與賣點，再嚴格按照 Google Ads 回應式搜尋廣告（RSA）字元上限，一次過寫齊 <strong>Display Path（2 格）</strong>、<strong>Headlines（15 條）</strong>、<strong>Descriptions（4 條）</strong> 同 <strong>Sitelinks（4 組）</strong>。</p>
+
+      <div class="url-builder">
+        <label for="demo4UrlInput" class="url-builder-label">步驟 1：貼上你的網站網址並選擇廣告語言（自動套用到下方 Prompt）</label>
+        <div class="url-input-row">
+          <input
+            type="url"
+            id="demo4UrlInput"
+            class="url-input"
+            placeholder="例如：https://my-cake-shop.vercel.app"
+            autocomplete="url"
+          />
+          <button type="button" id="demo4ClearBtn" class="url-clear-btn">清除</button>
+        </div>
+        <div class="lang-toggle-group" role="group" aria-label="選擇廣告語言">
+          <button type="button" class="lang-btn active" data-lang="繁體中文（香港書面語／地道商業語氣）">繁體中文（預設）</button>
+          <button type="button" class="lang-btn" data-lang="English">English</button>
+        </div>
+        <p id="demo4UrlStatus" class="url-status">未輸入網址，下方暫顯示預設提示；貼上網址後會自動即時生成完整 Prompt。</p>
+      </div>
 
       <div class="prompt-card">
         <div class="prompt-header">
-          <span class="prompt-title">Prompt 4：SEO &amp; GEO 網站全面審核與雙評分報告</span>
+          <span class="prompt-title">Prompt 4：Google Ads Search PPC 廣告文案（RSA + Sitelinks）</span>
           <button type="button" class="copy-btn" data-target="promptText4">複製</button>
         </div>
-        <div id="promptText4" class="prompt-body">你是一位資深的 SEO（搜尋引擎優化）與 GEO（生成式引擎優化，針對 ChatGPT、Gemini、Perplexity、Google AI Overviews 等 AI 搜尋）網站審核專家。
+        <div id="promptText4" class="prompt-body">Target Website URL: <span id="demo4TargetUrl" class="placeholder-tag">https://[請在上方輸入你的網站網址]</span>
+Ad Language: <span id="demo4AdLang" class="filled-tag">繁體中文（香港書面語／地道商業語氣）</span>
+
+你是一位資深的 Google Ads 搜尋廣告（PPC / Search Ads）專業文案撰寫師（Copywriter）。
 
 ### 執行步驟
-1. **第一步（索取網址）**：如果我在本次對話中尚未提供網站網址，請先只回覆一句話，請我輸入要審視的網站網址（URL），並等待我提供網址後才開始分析。
-2. **第二步（全面檢視）**：當取得網址後，請檢視該網站的頁面內容、HTML 結構、Meta 標籤、Schema 標記、`robots.txt`、`sitemap.xml` 及 `llms.txt`（如適用）。若部分技術檔案無法直接讀取，請明確標註「未能讀取／需人工確認」，切勿憑空猜測。
-3. **第三步（雙報告輸出）**：請嚴格按照以下架構，將 **SEO** 與 **GEO** 分為兩個完全獨立的部分輸出，方便我分別閱讀。兩邊各自以 **100 分** 為滿分，並同時列出 **OK**、**Not OK** 與 **AI 改善建議**。
+1. **第一步（深度研讀網站內容）**：請先讀取並仔細分析上述 Target Website URL 的所有頁面內容（包括品牌名稱、核心產品或服務、價格定位、獨特賣點 USP、地區資訊、優惠及行動呼籲方式）。如無法讀取該網址，請立即明確告知，切勿憑空編造內容。
+2. **第二步（撰寫完整 Google Ads Search 廣告文案）**：根據網站實際內容，使用指定的 Ad Language 撰寫一套可直接貼入 Google Ads 回應式搜尋廣告（Responsive Search Ad, RSA）的完整廣告素材，並**嚴格遵守以下數量與字元上限**：
 
----
+   **重要字元計算規則**：Google Ads 系統中，中文字及全形標點每個計算為 **2 個字元（double-width）**，英文字母、數字、半形空格及半形符號每個計算為 **1 個字元**。請務必按此規則嚴格控管字數，絕不可超出上限。
 
-## 第一部分：SEO（搜尋引擎優化）審視報告
-**SEO 綜合評分：XX / 100 分**
-- 技術與抓取基礎（HTTPS、Mobile 適配、載入表現、robots.txt、sitemap.xml）：XX / 25 分
-- 頁面結構與標籤（Title、Meta Description、H1–H3 階層、URL 結構、圖片 Alt）：XX / 25 分
-- 內容品質與搜尋意圖（關鍵字覆蓋、內容深度、內部連結、原創性）：XX / 25 分
-- 索引與結構化基礎（Canonical、Open Graph、基礎 Schema、無效連結）：XX / 25 分
+   - **Display Path（顯示路徑，共 2 格）**：
+     - Path 1：最多 **15 字元**（約 7 個中文字或 15 個英數字）
+     - Path 2：最多 **15 字元**（約 7 個中文字或 15 個英數字）
+   - **Headlines（廣告標題，必須寫滿 15 條）**：
+     - 每條最多 **30 字元**（約 15 個中文字或 30 個英數字）
+     - 15 條需有明確分工與多樣性：涵蓋品牌詞、核心搜尋關鍵字、產品／服務賣點、價格或優惠亮點、地區／信任訊號，以及行動呼籲（CTA），避免重複句式。
+   - **Descriptions（廣告說明，必須寫滿 4 條）**：
+     - 每條最多 **90 字元**（約 45 個中文字或 90 個英數字）
+     - 4 條需分別強化核心價值、細節賣點、客戶保障／特色及明確 CTA，互相搭配時語意通順。
+   - **Sitelinks（網站連結額外資訊，必須寫滿 4 組）**：
+     - 每組需包含以下 4 項：
+       1. Link Text（連結文字）：最多 **25 字元**
+       2. Description Line 1（說明第一行）：最多 **35 字元**
+       3. Description Line 2（說明第二行）：最多 **35 字元**
+       4. 建議對應頁面 URL（例如首頁、產品頁、聯絡頁等實際頁面路徑）
 
-### ✅ OK（達標與表現良好項目）
-- 條列網站目前在 SEO 上做得正確的地方，並簡述原因或實例。
-
-### ❌ Not OK（問題與未達標項目）
-- 條列網站目前存在的 SEO 錯誤、缺漏或扣分原因，並指出具體影響。
-
-### 💡 AI 改善建議（SEO 優化行動清單）
-- 按優先順序（高／中／低）提供具體可落地的修改建議，必要時附上可直接套用的標題、Meta 或程式碼修改範例。
-
----
-
-## 第二部分：GEO（生成式引擎優化）審視報告
-**GEO 綜合評分：XX / 100 分**
-- AI 爬蟲與可讀性（llms.txt / llms-full.txt、AI Bot 存取設定、語意化 HTML）：XX / 25 分
-- 實體與 Schema 完整度（JSON-LD 結構化資料如 Organization、LocalBusiness、Product、FAQPage 等）：XX / 25 分
-- 答案友善度與可引用性（開門見山結論、FAQ 問答格式、數據與表格結構、E-E-A-T 可信度）：XX / 25 分
-- 品牌語境與跨平台一致性（品牌定位清晰度、地區／業務描述明確性、聯絡資訊機器可讀性）：XX / 25 分
-
-### ✅ OK（利於 AI 收錄與引用的項目）
-- 條列網站目前容易被 AI 理解、抓取或引用推薦的優點。
-
-### ❌ Not OK（阻礙 AI 理解與引用的項目）
-- 條列導致 AI 難以提取重點、缺乏權威訊號或被爬蟲擋掉的問題。
-
-### 💡 AI 改善建議（GEO 優化行動清單）
-- 按優先順序（高／中／低）提供具體優化步驟（例如：如何補齊 JSON-LD、如何撰寫 `llms.txt`、如何改寫段落以提升 AI 引用率）。</div>
+3. **第三步（字元數核對與輸出格式）**：
+   - 請分區以清晰列表或表格輸出所有文案，並在每條文案後方附上實際 Google Ads 字元數標註（例如 `[26/30]`、`[82/90]`），確保全部 100% 符合字元限制，方便直接複製貼上 Google Ads 後台。</div>
       </div>
     </section>
   </main>
@@ -824,6 +862,55 @@ Return each file in its own code block labelled with its filename: llms.txt, llm
         updateDemo3Prompt();
         urlInput.focus();
       });
+
+      var d4UrlInput = document.getElementById('demo4UrlInput');
+      var d4ClearBtn = document.getElementById('demo4ClearBtn');
+      var d4UrlStatus = document.getElementById('demo4UrlStatus');
+      var d4TargetUrlSpan = document.getElementById('demo4TargetUrl');
+      var d4AdLangSpan = document.getElementById('demo4AdLang');
+      var langBtns = document.querySelectorAll('.lang-btn');
+
+      function updateDemo4Url() {
+        var raw = (d4UrlInput.value || '').trim();
+        if (!raw) {
+          d4TargetUrlSpan.textContent = 'https://[請在上方輸入你的網站網址]';
+          d4TargetUrlSpan.className = 'placeholder-tag';
+          d4UrlStatus.textContent = '未輸入網址，下方暫顯示預設提示；貼上網址後會自動即時生成完整 Prompt。';
+          d4UrlStatus.className = 'url-status';
+          return;
+        }
+        var normalized = raw;
+        if (!/^https?:\/\//i.test(normalized)) {
+          normalized = 'https://' + normalized;
+        }
+        normalized = normalized.replace(/\/+$/, '');
+        d4TargetUrlSpan.textContent = normalized;
+        d4TargetUrlSpan.className = 'filled-tag';
+        d4UrlStatus.textContent = '已自動套用網址到下方 Prompt：' + normalized + '（可直接按「複製」）';
+        d4UrlStatus.className = 'url-status active';
+      }
+
+      if (d4UrlInput && d4ClearBtn) {
+        d4UrlInput.addEventListener('input', updateDemo4Url);
+        d4ClearBtn.addEventListener('click', function () {
+          d4UrlInput.value = '';
+          updateDemo4Url();
+          d4UrlInput.focus();
+        });
+      }
+
+      for (var j = 0; j < langBtns.length; j++) {
+        langBtns[j].addEventListener('click', function () {
+          for (var k = 0; k < langBtns.length; k++) {
+            langBtns[k].classList.remove('active');
+          }
+          this.classList.add('active');
+          var chosenLang = this.getAttribute('data-lang');
+          if (d4AdLangSpan && chosenLang) {
+            d4AdLangSpan.textContent = chosenLang;
+          }
+        });
+      }
 
       function showCopiedState(btn) {
         btn.textContent = '已複製 ✓';
